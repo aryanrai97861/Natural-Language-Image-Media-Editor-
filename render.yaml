@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: imageinstruct
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HUGGINGFACE_API_KEY
+        sync: false
+    autoDeploy: true
